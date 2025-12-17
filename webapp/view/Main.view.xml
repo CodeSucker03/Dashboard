@@ -1,0 +1,357 @@
+<mvc:View
+    xmlns:cards="sap.f.cards"
+    xmlns:table="sap.ui.table"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.f"
+    controllerName="base.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:svm="sap.ui.comp.smartvariants"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:mc="sap.suite.ui.microchart"
+    xmlns:layout="sap.ui.layout"
+    xmlns:viz="sap.viz.ui5.controls"
+    xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds"
+    xmlns:viz.data="sap.viz.ui5.data"
+>
+    <Page title="{i18n>title}">
+        <VBox class="sapUiResponsiveMargin">
+            <Title
+                titleStyle="H2"
+                text="{i18n>startpageTilesGroupTitle}"
+                class="sapUiTinyMarginBegin"
+            />
+            <HBox wrap="Wrap">
+                <GenericTile
+                    class="sapUiTinyMarginBegin sapUiTinyMarginTop"
+                    header="{i18n>startpagePFTileTitle}"
+                    subheader="{i18n>startpagePFTileSubTitle}"
+                    press=".onNavToProcessFlow"
+                >
+                    <tileContent>
+                        <TileContent>
+                            <content>
+                                <NumericContent
+                                    scale="%"
+                                    value="{
+                                        path: 'process>/Nodes',
+                                        formatter: '.getProgress'
+                                    }"
+                                    icon="sap-icon://factory"
+                                />
+                            </content>
+                        </TileContent>
+                    </tileContent>
+                </GenericTile>
+                <GenericTile
+                    class="sapUiTinyMarginBegin sapUiTinyMarginTop"
+                    header="{i18n>startpageUserReviewsTileTitle}"
+                    subheader="USD"
+                    press=".onNavToReviews"
+                >
+                    <tileContent>
+                        <TileContent>
+                            <content>
+                                <HBox alignItems="Center">
+                                    <NumericContent
+                                        value="{
+                                        path: 'reviews>/UserReviews',
+                                        formatter: '.getEntityCount'
+                                    }"
+                                        indicator="Up"
+                                        valueColor="Neutral"
+                                    />
+                                </HBox>
+                            </content>
+                        </TileContent>
+                    </tileContent>
+                </GenericTile>
+
+                <GenericTile
+                    class="sapUiTinyMarginBegin sapUiTinyMarginTop"
+                    header="Incoming Sales Orders"
+                    subheader="By Month | USD"
+                    press=".onNavToReviews"
+                    frameType="TwoByOne"
+                >
+                    <tileContent>
+                        <TileContent footer="4 Months">
+                            <content>
+                                <HBox
+                                    alignItems="Center"
+                                    width="100%"
+                                    justifyContent="SpaceBetween"
+                                >
+                                    <NumericContent
+                                        value="518.1"
+                                        scale="M"
+                                        indicator="Up"
+                                        valueColor="Good"
+                                        withMargin="false"
+                                        width="auto"
+                                    />
+
+                                    <HBox>
+                                        <VBox class="sapUiSmallMarginEnd">
+                                            <Label
+                                                text="Target"
+                                                design="Bold"
+                                                class="tinyText"
+                                            />
+                                            <Text
+                                                text="469.0M"
+                                                class="tinyText sapUiTinyMarginBottom"
+                                            />
+                                        </VBox>
+                                        <VBox>
+                                            <Label
+                                                text="Deviation"
+                                                design="Bold"
+                                                class="tinyText"
+                                            />
+                                            <Text
+                                                text="10.5%"
+                                                class="tinyText"
+                                            />
+                                        </VBox>
+                                    </HBox>
+                                </HBox>
+                            </content>
+                        </TileContent>
+                    </tileContent>
+                </GenericTile>
+
+                <GenericTile
+                    class="sapUiTinyMarginBegin sapUiTinyMarginTop"
+                    header="{
+                        parts: [
+                            'i18n>startpageCCTileTitle',
+                            'business>/year',
+                            'business>/currency'
+                        ],
+                        formatter: '.formatMessage'
+                    }"
+                >
+                    <tileContent>
+                        <TileContent>
+                            <content>
+                                <mc:BulletMicroChart
+                                    size="Responsive"
+                                    targetValue="{business>/plannedExpenses}"
+                                    targetValueLabel="{
+                                        path: 'business>/plannedExpenses',
+                                        formatter: '.formatNumber'
+                                    }"
+                                    actualValueLabel="{
+                                        path: 'business>/expenses',
+                                        formatter: '.formatNumber'
+                                    }"
+                                    minValue="0"
+                                >
+                                    <mc:actual>
+                                        <mc:BulletMicroChartData
+                                            value="{business>/expenses}"
+                                            color="Critical"
+                                        />
+                                    </mc:actual>
+                                    <mc:thresholds>
+                                        <mc:BulletMicroChartData
+                                            value="{business>/expensesCritical}"
+                                            color="Critical"
+                                        />
+                                        <mc:BulletMicroChartData
+                                            value="{business>/expenseGood}"
+                                            color="Good"
+                                        />
+                                        <mc:BulletMicroChartData
+                                            value="{business>/budget}"
+                                            color="Error"
+                                        />
+                                    </mc:thresholds>
+                                </mc:BulletMicroChart>
+                            </content>
+                        </TileContent>
+                    </tileContent>
+                </GenericTile>
+                <GenericTile
+                    class="sapUiTinyMarginBegin sapUiTinyMarginTop"
+                    header="{i18n>startpageTestResultsTileTitle}"
+                    subheader="{i18n>startpageTestResultsTileSubTitle}"
+                    press=".onNavToChartContainer"
+                >
+                    <tileContent>
+                        <TileContent>
+                            <content>
+                                <ImageContent src="sap-icon://temperature" />
+                            </content>
+                        </TileContent>
+                    </tileContent>
+                </GenericTile>
+
+                <f:Card
+                    width="400px"
+                    height="600px"
+                >
+                    <f:header>
+                        <cards:Header
+                            title="Incoming Sales Orders"
+                            subtitle="By Month | USD"
+                        />
+                    </f:header>
+
+                    <f:content>
+                        <VBox
+                            class="sapUiSmallMargin"
+                            width="100%"
+                        >
+                            <!-- TARGET / DEVIATION -->
+                            <HBox
+                                justifyContent="SpaceBetween"
+                                width="100%"
+                                class="sapUiTinyMarginBottom"
+                            >
+                                <!-- LEFT: KPI -->
+                                <VBox alignItems="Start">
+                                    <NumericContent
+                                        value="491.1"
+                                        scale="M"
+                                        indicator="Up"
+                                        valueColor="Good"
+                                        withMargin="false"
+                                    />
+
+                                    <Text
+                                        text="By Net Value"
+                                        class="sapUiTinyMarginTop"
+                                        wrapping="false"
+                                    />
+                                </VBox>
+
+                                <!-- RIGHT: Target + Deviation (TOP aligned) -->
+                                <HBox class="sapUiTinyMarginTop">
+                                    <VBox class="sapUiSmallMarginEnd">
+                                        <Text
+                                            text="Target"
+                                            class="sapUiTinyMarginBottom"
+                                        />
+                                        <Text text="409.2 M" />
+                                    </VBox>
+
+                                    <VBox alignItems="End">
+                                        <Text
+                                            text="Deviation"
+                                            class="sapUiTinyMarginBottom"
+                                        />
+                                        <Text text="20.0 %" />
+                                    </VBox>
+                                </HBox>
+                            </HBox>
+
+                            <VBox>
+                                <viz:VizFrame
+                                    id="idVizFrame"
+                                    uiConfig="{applicationSet:'fiori'}"
+                                    vizType="vertical_bullet"
+                                    width="100%"
+                                    height="350px"
+                                >
+                                    <!-- Dataset -->
+                                    <viz:dataset>
+                                        <viz.data:FlattenedDataset
+                                            data="{chart>/data}"
+                                        >
+                                            <viz.data:dimensions>
+                                                <viz.data:DimensionDefinition
+                                                    name="Month"
+                                                    value="{chart>Month}"
+                                                />
+                                            </viz.data:dimensions>
+
+                                            <viz.data:measures>
+                                                <viz.data:MeasureDefinition
+                                                    name="Current Period"
+                                                    value="{chart>Current}"
+                                                />
+                                                <viz.data:MeasureDefinition
+                                                    name="Previous Period"
+                                                    value="{chart>Previous}"
+                                                />
+                                            </viz.data:measures>
+                                        </viz.data:FlattenedDataset>
+                                    </viz:dataset>
+
+                                    <!-- Feeds -->
+                                    <viz:feeds>
+                                        <viz.feeds:FeedItem
+                                            uid="categoryAxis"
+                                            type="Dimension"
+                                            values="Month"
+                                        />
+
+                                        <viz.feeds:FeedItem
+                                            uid="valueAxis"
+                                            type="Measure"
+                                            values="Current Period"
+                                        />
+
+                                        <viz.feeds:FeedItem
+                                            id="feedTargetValues"
+                                            uid="targetValues"
+                                            type="Measure"
+                                            values="Previous Period"
+                                        />
+                                    </viz:feeds>
+                                </viz:VizFrame>
+                            </VBox>
+                        </VBox>
+                    </f:content>
+                </f:Card>
+
+                <SlideTile
+                    class="sapUiTinyMarginBegin sapUiTinyMarginTop"
+                    tiles="{news>/News}"
+                >
+                    <GenericTile
+                        backgroundImage="{news>image}"
+                        state="{news>state}"
+                        frameType="TwoByOne"
+                    >
+                        <tileContent>
+                            <TileContent
+                                footer="{
+                                    path: 'news>date',
+                                    formatter: '.formatJSONDate'
+                                }"
+                            >
+                                <content>
+                                    <NewsContent
+                                        contentText="{news>content}"
+                                        subheader="{news>subheader}"
+                                    />
+                                </content>
+                            </TileContent>
+                        </tileContent>
+                    </GenericTile>
+                </SlideTile>
+            </HBox>
+            <Title
+                titleStyle="H2"
+                text="{i18n>startpageLinksGroupTitle}"
+                class="sapUiTinyMarginBegin sapUiMediumMarginTop"
+            />
+            <HBox wrap="Wrap">
+                <GenericTile
+                    header="{i18n>startpageLineTile1Title}"
+                    subheader="{i18n>startpageLineTile1SubTitle}"
+                    mode="LineMode"
+                    class="sapUiTinyMarginBegin"
+                />
+                <GenericTile
+                    header="{i18n>startpageLineTile2Title}"
+                    mode="LineMode"
+                    class="sapUiTinyMarginBegin"
+                />
+            </HBox>
+        </VBox>
+    </Page>
+</mvc:View>
